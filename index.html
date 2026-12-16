@@ -8,38 +8,41 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 body {
-  margin:0;
-  background:#075b42;
-  color:white;
-  font-family:Arial,sans-serif;
-  text-align:center;
+ margin:0;
+ background:#075b42;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
 }
 header {
-  padding:30px 10px;
-  background:#064b38;
+ padding:25px 10px;
+ background:#064b38;
 }
 h1 {font-size:32px}
 .container {padding:25px 18px}
 button {
-  display:block;
-  width:100%;
-  padding:18px;
-  margin:15px 0;
-  border:0;
-  border-radius:14px;
-  font-size:20px;
-  font-weight:bold;
-  background:#f4d36b;
-  color:#173d2d;
+ display:block;
+ width:100%;
+ padding:18px;
+ margin:15px 0;
+ border:0;
+ border-radius:14px;
+ font-size:20px;
+ font-weight:bold;
+ background:#f4d36b;
+ color:#173d2d;
 }
 .card {
-  background:#fff;
-  color:#222;
-  border-radius:15px;
-  padding:20px;
-  margin:20px 0;
+ background:white;
+ color:#222;
+ border-radius:15px;
+ padding:20px;
+ margin:20px 0;
 }
-.small {font-size:14px;color:#ddd}
+.hidden {display:none}
+.back {
+ background:#ddd;
+}
 </style>
 </head>
 <body>
@@ -50,22 +53,27 @@ button {
 </header>
 
 <div class="container">
+
 <div class="card">
 <h2>أهلاً بك في الشكبة</h2>
 <p id="player">حساب اللاعب</p>
 </div>
 
+<div id="first">
 <h2>اختر نوع اللعب</h2>
+<button onclick="choose(2)">👤 واحد ضد واحد</button>
+<button onclick="choose(4)">👥 اثنان ضد اثنين</button>
+</div>
 
-<button onclick="createRoom(2)">
-👤 واحد ضد واحد
-</button>
-
-<button onclick="createRoom(4)">
-👥 اثنان ضد اثنين
-</button>
+<div id="second" class="hidden">
+<h2>كيف تبي تلعب؟</h2>
+<button onclick="room()">👥 غرفة مع أصحابك</button>
+<button onclick="computer()">🤖 لعب ضد الكمبيوتر</button>
+<button class="back" onclick="back()">رجوع</button>
+</div>
 
 <div id="result"></div>
+
 </div>
 
 <script>
@@ -73,20 +81,41 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
+let players = 0;
+
 if(tg.initDataUnsafe?.user){
  const u=tg.initDataUnsafe.user;
  document.getElementById("player").textContent =
  u.first_name;
 }
 
-function createRoom(players){
+function choose(n){
+ players=n;
+ document.getElementById("first").classList.add("hidden");
+ document.getElementById("second").classList.remove("hidden");
+}
+
+function back(){
+ document.getElementById("second").classList.add("hidden");
+ document.getElementById("first").classList.remove("hidden");
+ document.getElementById("result").innerHTML="";
+}
+
+function room(){
  document.getElementById("result").innerHTML =
- '<div class="card"><h2>تم اختيار اللعبة</h2>'+
- '<p>عدد اللاعبين: '+players+
- '</p><p>سيتم تجهيز الغرفة في الخطوة القادمة.</p></div>';
+ '<div class="card"><h2>🏠 غرفة مع أصحابك</h2>'+
+ '<p>نوع اللعب: '+(players===2?'واحد ضد واحد':'اثنان ضد اثنين')+'</p>'+
+ '<p>سيتم إنشاء غرفة خاصة بك وانتظار أصحابك.</p>'+
+ '<p>تبدأ اللعبة تلقائياً عند اكتمال العدد.</p></div>';
+}
+
+function computer(){
+ document.getElementById("result").innerHTML =
+ '<div class="card"><h2>🤖 اللعب ضد الكمبيوتر</h2>'+
+ '<p>نوع اللعب: '+(players===2?'واحد ضد واحد':'اثنان ضد اثنين')+'</p>'+
+ '<p>سيتم تجهيز مباراة الكمبيوتر.</p></div>';
 }
 </script>
 
 </body>
 </html>
-
