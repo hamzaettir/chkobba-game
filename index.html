@@ -1,1 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشكبة الليبية</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body {
+  margin:0;
+  background:#075b42;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+header {
+  padding:30px 10px;
+  background:#064b38;
+}
+h1 {font-size:32px}
+.container {padding:25px 18px}
+button {
+  display:block;
+  width:100%;
+  padding:18px;
+  margin:15px 0;
+  border:0;
+  border-radius:14px;
+  font-size:20px;
+  font-weight:bold;
+  background:#f4d36b;
+  color:#173d2d;
+}
+.card {
+  background:#fff;
+  color:#222;
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+}
+.small {font-size:14px;color:#ddd}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🃏 الشكبة الليبية</h1>
+<p>العب مع أصحابك في تيليجرام</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>أهلاً بك في الشكبة</h2>
+<p id="player">حساب اللاعب</p>
+</div>
+
+<h2>اختر نوع اللعب</h2>
+
+<button onclick="createRoom(2)">
+👤 واحد ضد واحد
+</button>
+
+<button onclick="createRoom(4)">
+👥 اثنان ضد اثنين
+</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+if(tg.initDataUnsafe?.user){
+ const u=tg.initDataUnsafe.user;
+ document.getElementById("player").textContent =
+ u.first_name;
+}
+
+function createRoom(players){
+ document.getElementById("result").innerHTML =
+ '<div class="card"><h2>تم اختيار اللعبة</h2>'+
+ '<p>عدد اللاعبين: '+players+
+ '</p><p>سيتم تجهيز الغرفة في الخطوة القادمة.</p></div>';
+}
+</script>
+
+</body>
+</html>
+
